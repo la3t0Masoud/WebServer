@@ -1,8 +1,11 @@
 package com.bruh.webserver;
-
+import static spark.Spark.*;
 public class WebServer {
 
     public static void main(String[] args) {
-        MailSender.send("cuprogrammer@gmail.com", "Testing to see if this works", "Helle to myself, if you see this message it means I was able to send an email through java");
+
+        port(8080);
+        staticFiles.location("/public");
+        get("/signin", (req, res)->{ res.redirect("/Signin.html"); return null;});
     }
 }
