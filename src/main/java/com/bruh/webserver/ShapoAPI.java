@@ -1,7 +1,4 @@
-
-import com.bruh.webserver.MailSender;
-import com.bruh.webserver.User;
-import com.bruh.webserver.UserManager;
+package com.bruh.webserver;
 
 import spark.Request;
 import spark.Response;
