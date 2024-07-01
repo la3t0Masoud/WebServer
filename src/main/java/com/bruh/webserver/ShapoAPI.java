@@ -11,7 +11,8 @@ public class ShapoAPI {
         User user = UserManager.get(username);
         if (user != null && user.getPassword().equals(password)) {
             req.session().attribute("user", username);
-            res.redirect("/home");
+            //res.redirect("/home");
+            return "You logged in!";
         } else {
             res.redirect("/login");
         }

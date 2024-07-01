@@ -6,6 +6,7 @@ public class WebServer {
 
         port(8080);
         staticFiles.location("/public");
-        get("/signin", (req, res)->{ res.redirect("/Signin.html"); return null;});
+        get("/login", (req, res)->{ res.redirect("/Signin.html"); return null;});
+        post("/login", (req, res) -> { return ShapoAPI.loginPost(req, res);});
     }
 }
