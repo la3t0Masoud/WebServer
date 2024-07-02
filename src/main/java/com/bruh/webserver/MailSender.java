@@ -30,9 +30,10 @@ public class MailSender {
     }
 
     public static void addCode(User user) {
-        String code = generateCode(6);
-        confirmation.put(user.getUsername() + code, user);
-        send(user.getEmail(), "Your Shapo verification code", "Your verificaation code is:" + code);
+        String code = user.getUsername() + generateCode(6);
+        confirmation.put(code, user);
+        send(user.getEmail(), "Verify you Shapo account", "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>.button { display: inline-block; padding: 10px 20px; font-size: 16px; color: white; background-color: #007BFF; text-decoration: none; border-radius: 5px; }</style></head><body><h1>Welcome to Our Service</h1><p>Thank you for joining us. Click the button below to get started:</p><a href=\"http://localhost:8080/verify/" + code + "\" class=\"button\">Get Started</a><p>If you have any questions, feel free to <a href=\"mailto:ergrammer@yahoo.com\">contact us</a>.</p></body></html>\r\n" + //
+                        "");
     }
 
     public static User getUser(String code) {
@@ -42,7 +43,7 @@ public class MailSender {
     public static void send(String to, String subject, String text) {
         final String from = "ergrammer@yahoo.com";
         final String username = "ergrammer@yahoo.com";
-        final String password = "dpzvacqcvmryhxrj";
+        final String password = "ploavaofepfneeok";
         String host = "smtp.mail.yahoo.com";
         Properties properties = new Properties();
         properties.put("mail.smtp.auth", "true");
@@ -51,6 +52,7 @@ public class MailSender {
         properties.put("mail.smtp.port", "465");
         properties.put("mail.debug", "true");
         properties.put("mail.smtp.socketFactory.port", "465");
+
         properties.put("mail.smtp.socketFactory.class", "javax.net.ssl.SSLSocketFactory");
         properties.put("mail.smtp.socketFactory.fallback", "false");
 
@@ -65,7 +67,7 @@ public class MailSender {
             message.setFrom(new InternetAddress(from));
             message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(to));
             message.setSubject(subject);
-            message.setText(text);
+            message.setContent(text, "text/html; charset=utf-8");
             Transport.send(message);
         } catch (MessagingException e) {
             System.err.println(e.getMessage());

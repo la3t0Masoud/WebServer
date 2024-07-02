@@ -31,7 +31,7 @@ public class ShapoAPI {
     }
 
     public static Object verify(Request req, Response res) {
-        String code = req.params("code");
+        String code = req.params(":code");
         User user = MailSender.getUser(code);
         if (user != null) {
             UserManager.add(user);
@@ -43,5 +43,31 @@ public class ShapoAPI {
         }
 
         return null;
+    }
+
+    public static Object signup(Request req, Response res) {
+        JsonObject requestJson = JsonParser.parseString(req.body()).getAsJsonObject();
+        
+        String username = requestJson.get("username").getAsString();
+        String email = requestJson.get("email").getAsString();
+        String password = requestJson.get("password").getAsString();
+
+        JsonObject responseJson = new JsonObject();
+
+        if (UserManager.get(username) != null) {
+            responseJson.addProperty("status", "error");
+            responseJson.addProperty("message", "Username is taken");
+        }
+        else {
+            User user = new User().setUsername(username)
+                                  .setPassword(password)
+                                  .setEmail(email)
+                                  .setUserType(UserType.CUSTOMER)
+                                  .setBalance(0);
+            MailSender.addCode(user);
+            responseJson.addProperty("status", "success");
+        }
+
+        return responseJson.toString();
     }
 }

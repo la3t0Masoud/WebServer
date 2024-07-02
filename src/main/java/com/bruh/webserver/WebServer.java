@@ -10,6 +10,9 @@ public class WebServer {
         get("/", (req, res) -> { res.redirect("/Signin.html"); return null;});
         get("/login", (req, res)->{ res.redirect("/Signin.html"); return null;});
         post("/login", (req, res) -> { return ShapoAPI.loginPost(req, res);});
+        post("/signup", (req, res) -> {return ShapoAPI.signup(req, res);});
         get("/home", (req, res) -> { res.redirect("/2ndmain.html"); return null;});
+        get("/verify/:code", (req, res) -> { return ShapoAPI.verify(req, res);});
+        
     }
 }

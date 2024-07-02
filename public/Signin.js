@@ -47,3 +47,27 @@ const signin = async () => {
       alert(myJson.message);
     }
 }
+
+const signup = async () => {
+  const myBody = {
+    username: document.getElementById("SignUp-Name").value,
+    email: document.getElementById("Signup-Email").value,
+    password: document.getElementById("SignUp-Password").value
+  };
+
+  const response = await fetch('http://localhost:8080/signup', {
+    method: 'POST',
+    body: JSON.stringify(myBody),
+    headers: {
+      'Content-Type': 'application/json'
+    }
+  });
+
+  const myJson = await response.json();
+  if (myJson.status === 'success') {
+    alert("Check your email");
+  }
+  else {
+    alert(myJson.message);
+  }
+}
