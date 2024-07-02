@@ -25,3 +25,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+const signin = async () => {
+    const myBody = {
+      username: document.getElementById("Signin-Email").value,
+      password: document.getElementById("Signin-Password").value
+    };
+
+    const response = await fetch('http://localhost:8080/login', {
+      method: 'POST',
+      body: JSON.stringify(myBody),
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    });
+
+    const myJson = await response.json();
+    if (myJson.status === 'success') {
+      window.location.assign('http://localhost:8080/home');
+    }
+    else {
+      alert(myJson.message);
+    }
+}

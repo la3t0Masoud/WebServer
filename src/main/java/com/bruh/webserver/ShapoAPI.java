@@ -7,8 +7,6 @@ import spark.Request;
 import spark.Response;
 public class ShapoAPI {
     public static Object loginPost(Request req, Response res) {
-        System.out.println(req.body());
-        res.type("application/json");
         JsonObject requestJson = JsonParser.parseString(req.body()).getAsJsonObject();
         
         String username = requestJson.get("username").getAsString();
@@ -24,7 +22,6 @@ public class ShapoAPI {
         else if (user.getPassword().equals(password)) {
             req.session().attribute("user", username);
             responseJson.addProperty("status", "success");
-            res.redirect("/home");
         } else {
             responseJson.addProperty("status", "error");
             responseJson.addProperty("message", "Wrong password");
