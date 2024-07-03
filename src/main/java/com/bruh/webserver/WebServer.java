@@ -28,7 +28,9 @@ public class WebServer {
         get("/verify/:code", (req, res) -> ShapoAPI.verify(req, res));
 
         path("/api", () -> { 
-            
+            path("/status", () -> {
+                get("/auth", (req, res) -> ShapoAPI.auth(req, res));
+            });
         });
     }
 }

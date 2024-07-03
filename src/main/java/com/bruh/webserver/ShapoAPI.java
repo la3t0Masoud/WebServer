@@ -80,4 +80,15 @@ public class ShapoAPI {
         Gson gson = new Gson();
         return gson.toJson(results);
     }
+
+    public static Object auth(Request req, Response res) {
+        JsonObject responseJson = new JsonObject();
+        if (req.session().attribute("user") == null) {
+            responseJson.addProperty("auth", "false");
+        } else {
+            responseJson.addProperty("auth", "true");
+            responseJson.addProperty("username", (String) req.session().attribute("user"));
+        }
+        return responseJson;
+    }
 }
