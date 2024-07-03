@@ -100,19 +100,31 @@ public class ShapoAPI {
     }
 
     public static Object uploadImagePost(Request req, Response res) {
-        JsonObject requestJson = JsonParser.parseString(req.body()).getAsJsonObject();
+        req.attribute("org.eclipse.jetty.multipartConfig", new MultipartConfigElement("/temp"));
+        JsonObject requestJson = null;
+        try {
+            requestJson = JsonParser.parseString(new String(req.raw().getPart("product_data").getInputStream().readAllBytes())).getAsJsonObject();
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+
         JsonObject responseJson = new JsonObject();
         
-        int productId = requestJson.get("product_id").getAsInt();
-        String format = requestJson.get("format").getAsString();
-        req.attribute("org.eclipse.jetty.multipartConfig", new MultipartConfigElement("/temp"));
+        Product product = new Product()
+            .setName(requestJson.get("name").getAsString())
+            .setDescription(requestJson.get("description").getAsString())
+            .setPrice(requestJson.get("price").getAsDouble())
+            .setSeller((String) req.session().attribute("user"));
+        
+        ProductManager.add(product);
+        String format = ".jpg";
         try (InputStream is = req.raw().getPart("uploaded_file").getInputStream()) {
-            Files.copy(is, ProductManager.get(productId).getImagePath(format));
+            Files.copy(is, product.getImagePath(format));
         } catch (Exception e) {
             System.err.println(e.getMessage());
         }
         responseJson.addProperty("status", "success");
-        responseJson.addProperty("image_path", ProductManager.get(productId).getImagePath(format).toString());
+        responseJson.addProperty("image_path", product.getImagePath(format).toString());
         return responseJson.toString();
     }
 }

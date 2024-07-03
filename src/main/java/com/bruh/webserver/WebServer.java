@@ -42,19 +42,7 @@ public class WebServer {
             });
 
             path("/upload", () -> {
-                before((req, res) -> {
-                    JsonObject requestJson = JsonParser.parseString(req.body()).getAsJsonObject();
-                    JsonObject responseJson = new JsonObject();
-                    int productId = requestJson.get("product_id").getAsInt();
-
-                    if (!ProductManager.get(productId).getSeller().equals((String )req.session().attribute("user"))) {
-                        responseJson.addProperty("status", "error");
-                        responseJson.addProperty("message", "Access denied");
-                        halt(responseJson.toString());
-                    }
-                });
-
-                //post("/image")
+                post("/product", (req, res) -> ShapoAPI.uploadImagePost(req, res));
             });
         });
     }

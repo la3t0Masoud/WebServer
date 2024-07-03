@@ -31,7 +31,7 @@ const signin = async () => {
       password: document.getElementById("Signin-Password").value
     };
 
-    const response = await fetch('http://localhost:8080/login', {
+    const response = await fetch('/login', {
       method: 'POST',
       body: JSON.stringify(myBody),
       headers: {
@@ -41,7 +41,7 @@ const signin = async () => {
 
     const myJson = await response.json();
     if (myJson.status === 'success') {
-      window.location.assign('http://localhost:8080/home');
+      window.location.assign('/home');
     }
     else {
       alert(myJson.message);
@@ -55,7 +55,7 @@ const signup = async () => {
     password: document.getElementById("SignUp-Password").value
   };
 
-  const response = await fetch('http://localhost:8080/signup', {
+  const response = await fetch('/signup', {
     method: 'POST',
     body: JSON.stringify(myBody),
     headers: {
