@@ -1,6 +1,13 @@
 package com.bruh.webserver;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
+
+import javax.servlet.MultipartConfigElement;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
@@ -90,5 +97,22 @@ public class ShapoAPI {
             responseJson.addProperty("username", (String) req.session().attribute("user"));
         }
         return responseJson;
+    }
+
+    public static Object uploadImagePost(Request req, Response res) {
+        JsonObject requestJson = JsonParser.parseString(req.body()).getAsJsonObject();
+        JsonObject responseJson = new JsonObject();
+        
+        int productId = requestJson.get("product_id").getAsInt();
+        String format = requestJson.get("format").getAsString();
+        req.attribute("org.eclipse.jetty.multipartConfig", new MultipartConfigElement("/temp"));
+        try (InputStream is = req.raw().getPart("uploaded_file").getInputStream()) {
+            Files.copy(is, ProductManager.get(productId).getImagePath(format));
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+        responseJson.addProperty("status", "success");
+        responseJson.addProperty("image_path", ProductManager.get(productId).getImagePath(format).toString());
+        return responseJson.toString();
     }
 }
