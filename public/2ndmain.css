@@ -426,8 +426,8 @@ p{
     animation-delay: 1.6s;
 }
 .right-arrow{
-    margin-top: 5px;
- width: 25px;
+    margin-top: 1px;
+    width: 25px;
 }
 .arrows{
     position: absolute;
