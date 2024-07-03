@@ -1,5 +1,6 @@
 let nextButton = document.getElementById('next');
 let prevButton = document.getElementById('prev');
+let signInUpButton = document.getElementById('Signin-Signup');
 let carousel = document.querySelector('.carousel');
 let listHTML = document.querySelector('.carousel .list');
 let seeMoreButtons = document.querySelectorAll('.seeMore');
@@ -11,6 +12,11 @@ nextButton.onclick = function(){
 prevButton.onclick = function(){
     showSlider('prev');
 }
+
+signInUpButton.onclick = function() {
+    window.location.assign('/login');
+}
+
 let unAcceppClick;
 const showSlider = (type) => {
     nextButton.style.pointerEvents = 'none';
