@@ -1,5 +1,8 @@
 package com.bruh.webserver;
 
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
 public class Product {
     private int id;
     private String name;
@@ -46,4 +49,7 @@ public class Product {
         return this;
     }
     
+    public Path getImagePath(String format) {
+        return Paths.get("C:\\Users\\intel\\Documents\\NetBeansProjects\\WebServer\\public\\images\\products\\" + getId() + format);
+    }
 }
