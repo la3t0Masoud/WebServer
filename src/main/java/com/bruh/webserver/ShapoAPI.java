@@ -1,5 +1,8 @@
 package com.bruh.webserver;
 
+import java.util.ArrayList;
+
+import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
@@ -69,5 +72,12 @@ public class ShapoAPI {
         }
 
         return responseJson.toString();
+    }
+
+    public static Object search(Request req, Response res) {
+        ArrayList<Product> results = ProductManager.search(req.queryParams("words"));
+        res.type("application/json");
+        Gson gson = new Gson();
+        return gson.toJson(results);
     }
 }
