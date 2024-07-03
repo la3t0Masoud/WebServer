@@ -8,8 +8,20 @@ body{
     height: 350%;
     align-items: center;
 }
-
+.Top{
+    max-width: 300px;
+    align-items: center;
+    border-radius:  7px;
+    border-width: 0px;
+    font-family: Poppins;
+    display: flex;
+    flex: 1;
+    height: 30px;
+    margin-right: -250px;
+}
 .Signin-Signup{
+    margin-left: 150px;
+    margin-right: -350px;
     background-color: transparent;
     border-width: 0px 0px 2px 0px;
     font-size: bold;
