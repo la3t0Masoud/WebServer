@@ -2,23 +2,30 @@
 body{
     padding-top: 50px;
     margin: 0;
-    margin-bottom: 50px;
     background-color: #F4F4F4;
     font-family: Poppins;
     height: 350%;
     align-items: center;
+    width: 95%;
 }
 .Top{
+    background-color: transparent;
+    margin-right: -50px;
     max-width: 250px;
     align-items: center;
     border-radius:  7px;
-    border-width: 0px;
+    border-radius: 0;
+    border-width: 0px 0px 1px 0px;
+    border-color: black;
     font-family: Poppins;
     display: flex;
     flex: 1;
-    height: 25px;
+    height: 30px;
+
 }
 .Signin-Signup{
+    margin-right: -370px;
+    cursor: pointer;
     background-color: transparent;
     border-width: 0px 0px 2px 0px;
     font-size: bold;
@@ -79,11 +86,14 @@ p{
     --item5-opacity: 0;
 }
 header{
+    border-width: 10px;
+    border-color: black;
     flex-direction: row;
     display: inline-block;
     margin-left: 70px;
     border-radius: 0px 0px 20px 20px;
-    background-color: #b43e3e;
+    background-color: #ebebeb;
+    opacity: 1;
     z-index: 10000;
     margin-top: -50px;
     position:fixed;
@@ -551,15 +561,19 @@ p{
     margin: auto;
     max-width: 90vw;
     text-align: center;
-    padding-top: 10px;
     transition: transform .5s;
 }
 .cart-svg{
+    cursor: pointer;
     width: 30px;
     margin-left: -25px;
 }
+button{
+    cursor: pointer;
+}
 span10{
-    margin-top: -25px;
+    cursor: pointer;
+    margin-top: -23px;
     margin-left: -30px;
     width: 15px;
     height: 15px;
