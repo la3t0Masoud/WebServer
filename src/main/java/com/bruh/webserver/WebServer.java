@@ -4,15 +4,31 @@ public class WebServer {
 
     public static void main(String[] args) {
 
-        port(8080);
+        port(80);
         staticFiles.externalLocation("C:\\Users\\intel\\Documents\\NetBeansProjects\\WebServer\\public");
         before((request, response) -> response.type("application/json"));
-        get("/", (req, res) -> { res.redirect("/Signin.html"); return null;});
-        get("/login", (req, res)->{ res.redirect("/Signin.html"); return null;});
-        post("/login", (req, res) -> { return ShapoAPI.loginPost(req, res);});
-        post("/signup", (req, res) -> {return ShapoAPI.signup(req, res);});
-        get("/home", (req, res) -> { res.redirect("/2ndmain.html"); return null;});
-        get("/verify/:code", (req, res) -> { return ShapoAPI.verify(req, res);});
-        
+
+        get("/", (req, res) -> { 
+            res.redirect("/Signin.html"); 
+            return null;
+        });
+
+        get("/login", (req, res)-> { 
+            res.redirect("/Signin.html");
+            return null;
+        });
+
+        post("/login", (req, res) -> ShapoAPI.loginPost(req, res));
+        post("/signup", (req, res) -> ShapoAPI.signup(req, res));
+        get("/home", (req, res) -> { 
+            res.redirect("/2ndmain.html"); 
+            return null;
+        });
+
+        get("/verify/:code", (req, res) -> ShapoAPI.verify(req, res));
+
+        path("/api", () -> { 
+            
+        });
     }
 }

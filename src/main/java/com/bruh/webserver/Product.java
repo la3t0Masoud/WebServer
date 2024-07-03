@@ -5,30 +5,45 @@ public class Product {
     private String name;
     private String description;
     private double price;
+    private String seller;
     
+    public String getSeller() {
+        return seller;
+    }
+
+    public Product setSeller(String seller) {
+        this.seller = seller;
+        return this;
+    }
+
     public int getId() {
         return id;
     }
-    public void setId(int id) {
+    
+    public Product setId(int id) {
         this.id = id;
+        return this;
     }
     public String getName() {
         return name;
     }
-    public void setName(String name) {
+    public Product setName(String name) {
         this.name = name;
+        return this;
     }
     public String getDescription() {
         return description;
     }
-    public void setDescription(String description) {
+    public Product setDescription(String description) {
         this.description = description;
+        return this;
     }
     public double getPrice() {
         return price;
     }
-    public void setPrice(double price) {
+    public Product setPrice(double price) {
         this.price = price;
+        return this;
     }
     
 }
