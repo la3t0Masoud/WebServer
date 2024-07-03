@@ -82,10 +82,14 @@ public class ProductManager {
             pstmt.setDouble(3, product.getPrice());
             pstmt.setString(4, product.getSeller());
             pstmt.executeUpdate();
+
+            try (var rs = pstmt.getGeneratedKeys()) {
+                if (rs.next()) {
+                    product.setId(rs.getInt(1));
+                }
+            }
         } catch (SQLException e) {
             System.err.println(e.getMessage());
         }
     }
-
-    //public static void 
 }
