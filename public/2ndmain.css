@@ -8,11 +8,20 @@ body{
     height: 350%;
     align-items: center;
 }
+
 .Signin-Signup{
     background-color: transparent;
     border-width: 0px 0px 2px 0px;
     font-size: bold;
     font-family: Noto Sans Arabic;
+}
+button1 .conformation{
+    margin-top: -100px;
+    padding: 50px;
+    background-color: white;
+}
+.right-button{
+    width: 15px;
 }
 .cart-title{
     text-align: right;
@@ -403,6 +412,10 @@ p{
 }
 .carousel.showDetail .list .item:nth-child(2) .detail .checkout{
     animation-delay: 1.6s;
+}
+.right-arrow{
+    margin-top: 5px;
+ width: 25px;
 }
 .arrows{
     position: absolute;

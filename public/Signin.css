@@ -4,6 +4,7 @@
 * {
 	box-sizing: border-box;
 }
+
 h1{
 	background: linear-gradient(90deg,rgb(116, 161, 230),rgb(74, 235, 59));
 	-webkit-background-clip: text;
