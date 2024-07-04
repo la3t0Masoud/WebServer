@@ -44,6 +44,10 @@ public class WebServer {
             path("/upload", () -> {
                 post("/product", (req, res) -> ShapoAPI.uploadImagePost(req, res));
             });
+
+            path("/fetch", () -> {
+                get("/products", (req, res) -> ShapoAPI.getProducts(req, res));
+            });
         });
     }
 }

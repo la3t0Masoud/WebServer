@@ -88,6 +88,11 @@ public class ShapoAPI {
         return gson.toJson(results);
     }
 
+    public static Object getProducts(Request req, Response res) {
+        res.type("application/json");
+        return new Gson().toJson(ProductManager.getProducts(20));
+    }
+
     public static Object auth(Request req, Response res) {
         JsonObject responseJson = new JsonObject();
         if (req.session().attribute("user") == null) {

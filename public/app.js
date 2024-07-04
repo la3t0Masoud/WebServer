@@ -26,7 +26,7 @@ closeCart.addEventListener('click', () => {
                 newProduct.dataset.id = product.id;
                 newProduct.classList.add('item');
                 newProduct.innerHTML = 
-                `<img src="${product.image}" alt="">
+                `<img src="${'/images/products/' + product.id + '.jpg'}" alt="">
                 <h2>${product.name}</h2>
                 <div class="price">$${product.price}</div>
                 <button class="addCart">اضافه کردن به سبد خرید</button>`;
@@ -77,7 +77,7 @@ const addCartToHTML = () => {
             listCartHTML.appendChild(newItem);
             newItem.innerHTML = `
             <div class="image">
-                    <img src="${info.image}">
+                    <img src="${'/images/products/' + info.id + '.jpg'}">
                 </div>
                 <div class="name">
                 ${info.name}
@@ -130,7 +130,7 @@ const changeQuantityCart = (product_id, type) => {
 
 const initApp = () => {
     // get data product
-    fetch('products.json')
+    fetch('/api/fetch/products')
     .then(response => response.json())
     .then(data => {
         products = data;

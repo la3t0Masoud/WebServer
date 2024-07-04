@@ -73,6 +73,29 @@ public class ProductManager {
         return results;
     }
 
+    public static ArrayList<Product> getProducts(int limit) {
+        var sql = "SELECT * FROM products LIMIT ?";
+        ArrayList<Product> results = new ArrayList<>();
+        try (var conn = Data.connect();
+             var pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, limit);
+            var rs = pstmt.executeQuery();
+            while (rs.next()) {
+                Product product = new Product()
+                    .setId(rs.getInt("id"))
+                    .setName(rs.getString("name"))
+                    .setDescription(rs.getString("description"))
+                    .setPrice(rs.getDouble("price"))
+                    .setSeller(rs.getString("seller"));
+                results.add(product);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return results;
+    }
+
     public static void add(Product product) {
         var sql = "INSERT INTO products (name, description, price, seller) VALUES (?, ?, ?, ?)";
         try (var conn = Data.connect();
