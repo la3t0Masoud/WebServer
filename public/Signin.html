@@ -5,6 +5,11 @@
         <link rel="stylesheet" href="Signin.css">
         <script src="Signin.js"></script>
         <script src="https://apis.google.com/js/api.js"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@100..900&display=swap" rel="stylesheet">
+    
+    
     </head>
     <body>
 
@@ -105,37 +110,37 @@
                 <div class="container" id="container">
                     <div class="form-container sign-up-container">
                         <form action="#">
-                            <h1>Create Account</h1>
+                            <h1>ثبت نام</h1>
                             <div class="social-container">
                             </div>
                             <input id="SignUp-Name" type="text" class="Name" placeholder="Username" />
                             <input id="Signup-Email" type="email" class="email" placeholder="Email" />
                             <input id="SignUp-Password" type="password" class="password" placeholder="Password" />
-                            <button onclick="signup()"   id="SignUp-Button" class="signUp">Sign Up</button>
+                            <button onclick="signup()"   id="SignUp-Button" class="signUp">ثبت </button>
                         </form>
                     </div>
                     <div class="form-container sign-in-container">
                         <form action="#">
-                            <h1>Sign in</h1>
+                            <h1>ورود با اکانت</h1>
                             <div class="social-container">
                             </div>
                             <input id="Signin-Email" type="text" class="email" placeholder="Username" />
                             <input id="Signin-Password" type="password" class="password" placeholder="Password" />
-                            <a id="Signin-Forget-Password" href="#">Forgot your password?</a>
-                            <button onclick="signin()"   id="Signin-Button" class="Signin">Sign In</button>
+                            <a  class="forget-password" id="Signin-Forget-Password" href="#">رمزت رو فراموش کردی؟</a>
+                            <button onclick="signin()"   id="Signin-Button" class="Signin">ورود</button>
                         </form>
                     </div>
                     <div class="overlay-container">
                         <div class="overlay">
                             <div class="overlay-panel overlay-left">
-                                <h1>Have you Shopo account?</h1>
-                                <p>You can sign in right now ;)</p>
-                                <button class="ghost" id="signIn">Sign In</button>
+                                <h1>اکانت شاپو داری؟</h1>
+                                <p>خب پس همین الان وارد شو</p>
+                                <button class="ghost" id="signIn">ورود</button>
                             </div>
                             <div class="overlay-panel overlay-right">
-                                <h1>Don't have Shopo account?    :|</h1>
-                                <p>No problem you can Sign Up now</p>
-                                <button class="ghost" id="signUp">Sign Up</button>
+                                <h1>هنوز اکانت شاپو نداری؟</h1>
+                                <p>همین الان ثبت نام کن</p>
+                                <button class="ghost" id="signUp">ثبت نام</button>
                             </div>
                         </div>
                     </div>

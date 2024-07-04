@@ -1,4 +1,4 @@
-
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 @import url('https://fonts.googleapis.com/css?family=Montserrat:400,800');
 
 * {
@@ -22,11 +22,12 @@ body {
 	justify-content: center;
 	align-items: center;
 	flex-direction: column;
-	font-family: 'Montserrat', sans-serif;
+	font-family: Noto Sans Arabic;
 	height: 150%;
 	margin: 0;
 	padding: 0;
 }
+
 
 h1 {
 	font-weight: bold;
@@ -39,7 +40,7 @@ h2 {
 
 p {
 	font-size: 14px;
-	font-weight: 100;
+	font-weight: 500;
 	line-height: 20px;
 	letter-spacing: 0.5px;
 	margin: 20px 0 30px;
@@ -54,19 +55,35 @@ a {
 	font-size: 14px;
 	text-decoration: none;
 	margin: 15px 0;
+	transition: all 0.4s;
+
+}
+
+a:hover{
+	font-size: 16px;
+	transition: all 0.4s;
 }
 
 button {
+	font-family: Noto Sans Arabic;
 	border-radius: 20px;
 	border: 1px solid #FF4B2B;
 	background-color: #FF4B2B;
 	color: #FFFFFF;
-	font-size: 12px;
+	font-size: 14px;
 	font-weight: bold;
-	padding: 12px 45px;
-	letter-spacing: 1px;
+	height: 50px;
+	width: 120px;
 	text-transform: uppercase;
 	transition: transform 80ms ease-in;
+	transition:all 0.5s;
+
+}
+button:hover{
+	padding: 0px 0px;
+	font-size: 20px ;
+	background-color: #e65e46;
+	transition: all 0.5s;
 }
 
 button:active {
@@ -80,7 +97,23 @@ button:focus {
 button.ghost {
 	background-color: transparent;
 	border-color: #FFFFFF;
+	border-width: 0px 0px 2px 0px;
+	border-radius: 0;
+	padding-bottom: 10px;
+	text-align: center;
+	transition: all 0.5s;
+	padding-left: 15px;
+	padding-right: 15px
 }
+button.ghost:hover{
+	text-align: center;
+	font-size: 15px;
+	border-spacing: 10cap;
+	transition: all 0.5s;
+	padding-left: 25px;
+	padding-right: 25px
+}
+
 
 form {
 	background-color: #FFFFFF;
@@ -299,7 +332,7 @@ svg{
 .email ,.password,.Name{
 	border-bottom-width: 1px;
 	border-bottom-style: solid;
-	border-color: transparent;
+	border-color:black;
 	background-color: transparent;
 	border-bottom-color: #000;
 }
