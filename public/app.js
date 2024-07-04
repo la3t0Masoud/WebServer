@@ -4,6 +4,7 @@ let iconCart = document.querySelector('.icon-cart');
 let iconCartSpan = document.querySelector('.icon-cart span10');
 let body = document.querySelector('body');
 let closeCart = document.querySelector('.close');
+let searchBar = document.getElementById('searchBar');
 let products = [];
 let cart = [];
 
@@ -93,6 +94,44 @@ const addCartToHTML = () => {
     }
     iconCartSpan.innerText = totalQuantity;
 }
+
+
+searchBar.addEventListener('keypress', function(event) {
+    if (event.key === 'Enter') {
+        let query = searchBar.value;
+        fetch(`/search?query=${encodeURIComponent(query)}`)
+            .then(response => response.json())
+            .then(data => {
+                // Hide the carousel
+                carousel.style.display = 'none';
+
+                // Clear previous results
+                let resultsContainer = listProductHTML;
+                resultsContainer.innerHTML = '';
+                
+
+                // Display new results
+                if (data && data.length > 0) {
+                    data.forEach(item => {
+                        let itemDiv = document.createElement('div');
+                        itemDiv.dataset.id = item.id;
+                        itemDiv.classList.add('item');
+                        itemDiv.innerHTML = `
+                            <img src="${'/images/products/' + item.id + '.jpg'}" alt="${item.name}">
+                            <div class="title">${item.name}</div>
+                            <div class="price">${item.price}</div>
+                            <button class="addCart">اضافه کردن به سبد خرید</button>`;
+                        ;
+                        resultsContainer.appendChild(itemDiv);
+                    });
+                } else {
+                    resultsContainer.innerHTML = '<div>No results found</div>';
+                }
+            })
+            .catch(error => console.error('Error fetching search results:', error));
+    }
+});
+
 
 listCartHTML.addEventListener('click', (event) => {
     let positionClick = event.target;

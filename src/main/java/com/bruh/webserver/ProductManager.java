@@ -30,7 +30,7 @@ public class ProductManager {
                 product = new Product()
                     .setId(id)
                     .setName(rs.getString("name"))
-                    .setDescription(rs.getString("description "))
+                    .setDescription(rs.getString("description"))
                     .setPrice(rs.getDouble("price"))
                     .setSeller(rs.getString("seller")); 
             }
@@ -54,14 +54,14 @@ public class ProductManager {
         try (var conn = Data.connect();
              var pstmt = conn.prepareStatement(sql)) {
             for (int i = 0; i < words.length; i++) {
-                pstmt.setString(i+1, words[i]);
+                pstmt.setString(i+1, "%" + words[i] + "%");
             }
             var rs = pstmt.executeQuery();
             while (rs.next()) {
                 Product product = new Product()
                     .setId(rs.getInt("id"))
                     .setName(rs.getString("name"))
-                    .setDescription(rs.getString("description "))
+                    .setDescription(rs.getString("description"))
                     .setPrice(rs.getDouble("price"))
                     .setSeller(rs.getString("seller"));
                 results.add(product);

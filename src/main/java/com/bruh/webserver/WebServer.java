@@ -5,6 +5,7 @@ import static spark.Spark.path;
 import static spark.Spark.port;
 import static spark.Spark.post;
 import static spark.Spark.staticFiles;
+
 public class WebServer {
 
     public static void main(String[] args) {
@@ -35,6 +36,7 @@ public class WebServer {
             res.redirect("/2ndmain.html"); 
             return null;
         });
+        get("/search", (req, res) -> ShapoAPI.search(req, res));
 
         get("/verify/:code", (req, res) -> ShapoAPI.verify(req, res));
 
@@ -52,7 +54,7 @@ public class WebServer {
 
             path("/fetch", () -> {
                 get("/products", (req, res) -> ShapoAPI.getProducts(req, res));
-            get("/product/:id", (req, res) -> ShapoAPI.getProductById(req, res));
+                get("/product/:id", (req, res) -> ShapoAPI.getProductById(req, res));
             });
         });
     }

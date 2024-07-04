@@ -6,6 +6,7 @@ let listHTML = document.querySelector('.carousel .list');
 let seeMoreButtons = document.querySelectorAll('.seeMore');
 let backButton = document.getElementById('back');
 
+
 nextButton.onclick = function(){
     showSlider('next');
 }

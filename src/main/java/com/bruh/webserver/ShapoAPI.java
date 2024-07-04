@@ -82,7 +82,7 @@ public class ShapoAPI {
     }
 
     public static Object search(Request req, Response res) {
-        ArrayList<Product> results = ProductManager.search(req.queryParams("words"));
+        ArrayList<Product> results = ProductManager.search(req.queryParams("query"));
         res.type("application/json");
         Gson gson = new Gson();
         return gson.toJson(results);
