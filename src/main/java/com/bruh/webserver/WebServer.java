@@ -23,7 +23,13 @@ public class WebServer {
             return null;
         });
 
+        
         post("/login", (req, res) -> ShapoAPI.loginPost(req, res));
+        post("/logout", (req, res) -> {
+            req.session().removeAttribute("user");
+            res.redirect("/Signin.html");
+            return null;
+        });
         post("/signup", (req, res) -> ShapoAPI.signup(req, res));
         get("/home", (req, res) -> { 
             res.redirect("/2ndmain.html"); 
@@ -46,6 +52,7 @@ public class WebServer {
 
             path("/fetch", () -> {
                 get("/products", (req, res) -> ShapoAPI.getProducts(req, res));
+            get("/product/:id", (req, res) -> ShapoAPI.getProductById(req, res));
             });
         });
     }

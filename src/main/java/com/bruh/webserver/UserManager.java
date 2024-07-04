@@ -114,4 +114,16 @@ public class UserManager {
             System.err.println(e.getMessage());
         }
     }
+
+    public static void changeUserType(String username, UserType userType) {
+        var sql = "UPDATE users SET userType = ? WHERE username = ?";
+        try (var conn = Data.connect();
+             var pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, userType.toString());
+            pstmt.setString(2, username);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            System.err.println(e.getMessage());
+        }
+    }
 }

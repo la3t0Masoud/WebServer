@@ -132,4 +132,19 @@ public class ShapoAPI {
         responseJson.addProperty("image_path", product.getImagePath(format).toString());
         return responseJson.toString();
     }
+    public static Object getProductById(Request req, Response res) {
+        int productId = Integer.parseInt(req.params(":id"));
+        Product product = ProductManager.get(productId);
+        res.type("application/json");
+        if (product != null) {
+            res.status(200);
+            return new Gson().toJson(product);
+        } else {
+            res.status(404);
+            JsonObject responseJson = new JsonObject();
+            responseJson.addProperty("status", "error");
+            responseJson.addProperty("message", "Product not found");
+            return responseJson.toString();
+        }
+    }
 }
