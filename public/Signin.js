@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
         container.classList.remove("right-panel-active");
     });
 });
-document.addEventListener('DOMContentLoaded', () => {
+/*document.addEventListener('DOMContentLoaded', () => {
   const signInButton = document.querySelector('.social');
   signInButton.addEventListener('click', () => {
     google.accounts.id.prompt((response) => {
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
-});
+});*/
 const signin = async () => {
     const myBody = {
       username: document.getElementById("Signin-Email").value,

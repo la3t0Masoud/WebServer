@@ -13,17 +13,17 @@ let timeRunning = 3000;
 let timeAutoNext = 7000;
 
 nextDom.onclick = function(){
-    showSlider('next1');    
+    showSlider2('next1');    
 }
 
 prevDom.onclick = function(){
-    showSlider('prev1');    
+    showSlider2('prev1');    
 }
 let runTimeOut;
 let runNextAuto = setTimeout(() => {
     next.click();
 }, timeAutoNext)
-function showSlider(type){
+function showSlider2(type){
     let  SliderItemsDom = SliderDom.querySelectorAll('.carousel1 .list1 .item1');
     let thumbnailItemsDom = document.querySelectorAll('.carousel1 .thumbnail1 .item1');
     
