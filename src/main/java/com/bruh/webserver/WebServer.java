@@ -1,14 +1,10 @@
 package com.bruh.webserver;
 import static spark.Spark.before;
 import static spark.Spark.get;
-import static spark.Spark.halt;
 import static spark.Spark.path;
 import static spark.Spark.port;
 import static spark.Spark.post;
 import static spark.Spark.staticFiles;
-
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 public class WebServer {
 
     public static void main(String[] args) {
@@ -42,6 +38,9 @@ public class WebServer {
             });
 
             path("/upload", () -> {
+                before("/*", (req, res) -> {
+                    
+                });
                 post("/product", (req, res) -> ShapoAPI.uploadImagePost(req, res));
             });
 
