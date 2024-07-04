@@ -1,23 +1,83 @@
+.img1{
+    margin-top: 50px;
+    margin-left: 0px;
+    margin-right: 50px;
+
+}
+.img2{
+    margin-bottom: -600px;
+    margin-right: 70px;
+}
+.img3{
+    margin-bottom: -250px;
+    margin-right: -15px;
+}
+.img4{
+    margin-bottom: -900px;
+    margin-left: -27px;
+    z-index: -1;
+}
+.img5{
+    margin-bottom: -50px;
+}
+.img6{
+    margin-right: 50px;
+    margin-bottom: -600px;
+}
+img{
+    z-index: -1;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: Noto Sans Arabic;
     background-color: #f4f4f4;
     margin: 0;
     padding: 0;
     display: flex;
     justify-content: center;
-    align-items: center;
-    height: 100vh;
+    height: 100%;
+    text-align: end;
+    background-color: #e6f2ff;
 }
+.just-text-field{
 
+    align-items: center;
+}
 .container {
-    background: #fff;
+    margin-left:-20px ;
+    z-index: 10000;
+    margin-top: 25px;
+    margin-bottom: 35px;
+    background: linear-gradient(60deg, #59b0eb, #e02f2f);
     padding: 20px;
     border-radius: 5px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    width: 400px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    width: 450px;
 }
 
 h1 {
+        background: linear-gradient(30deg,rgb(226, 230, 116),rgb(54, 220, 38));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
     text-align: center;
     margin-bottom: 20px;
 }
@@ -30,9 +90,15 @@ label {
     display: block;
     margin-bottom: 5px;
 }
+.DescriptionTxt{
+    height: 85px;
+}
 
 input, textarea, button {
-    width: 100%;
+    background-color: #FFFFFF;
+    width: 95%;
+    align-items: center;
+    margin-right: 15px;
     padding: 10px;
     margin-bottom: 10px;
     border: 1px solid #ccc;
@@ -40,6 +106,7 @@ input, textarea, button {
 }
 
 button {
+    font-family: Noto Sans Arabic;
     background-color: #28a745;
     color: white;
     cursor: pointer;
