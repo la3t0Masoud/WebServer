@@ -209,4 +209,34 @@ public class ShapoAPI {
         responseJson.addProperty("message", "Purchase successful");
         return responseJson.toString();
     }
+
+    public static Object redirectToHome(Request req, Response res) {
+        String username = req.session().attribute("user");
+        if (username == null) {
+            res.redirect("/home");
+            return null;
+        }
+
+        User user = UserManager.get(username);
+        if (user == null) {
+            res.redirect("/home");
+            return null;
+        }
+
+        switch (user.getUserType()) {
+            case CUSTOMER:
+                res.redirect("/home");
+                break;
+            case SELLER:
+                res.redirect("/seller");
+                break;
+            case ADMIN:
+                res.redirect("/admin");
+                break;
+            default:
+                res.redirect("/home");
+                break;
+        }
+        return null;
+    }
 }

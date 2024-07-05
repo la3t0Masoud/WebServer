@@ -117,7 +117,10 @@
                     
                         <div class="dropdown-divider"></div>
                         
-                        <a class="dropdown-item" href="auth-logout-basic.html"><i class="mdi mdi-logout text-muted fs-16 align-middle me-1"></i> <span class="align-middle" data-key="t-logout">Logout</span></a>
+                        <a class="dropdown-item" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"><i class="mdi mdi-logout text-muted fs-16 align-middle me-1"></i> <span class="align-middle" data-key="t-logout">Logout</span></a>
+                        <form id="logout-form" action="/logout" method="POST" style="display: none;">
+                            <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                        </form>
                     </div>
                 </div>
             </div>
@@ -891,8 +894,8 @@
                                 <div class="card-body text-center p-4">
                                     <div class="ribbon ribbon-info ribbon-shape trending-ribbon"><i class="ri-flashlight-fill text-white align-bottom"></i> <span class="trending-ribbon-text">برگزیده</span></div>
                                     <img src="assets/images/companies/img-1.png" alt="" height="45">
-                                    <h5 class="mb-1 mt-4"><a href="apps-ecommerce-seller-details.html" class="link-primary">Force Medicines</a></h5>
-                                    <p class="text-muted mb-4">David Marshall</p>
+                                    <h5 class="mb-1 mt-4"><a href="apps-ecommerce-seller-details.html" class="link-primary">لوازم الکترونیکی</a></h5>
+                                    <p class="text-muted mb-4">erkei</p>
                                     <div class="row justify-content-center">
                                         <div class="col-lg-8">
                                             <div id="chart-seller1" data-colors='["--vz-danger"]'></div>
@@ -901,11 +904,11 @@
                                     <div class="row mt-4">
                                         <div class="col-lg-6 border-end-dashed border-end">
                                             <h5>452</h5>
-                                            <span class="text-muted">Item Stock</span>
+                                            <span class="text-muted">تعداد اجناس در انبار فروشنده</span>
                                         </div>
                                         <div class="col-lg-6">
                                             <h5>$45,415</h5>
-                                            <span class="text-muted">Wallet Balance</span>
+                                            <span class="text-muted">موجودی کیف پول فروشنده</span>
                                         </div>
                                     </div>
                                     <div class="mt-4">
@@ -919,8 +922,8 @@
                             <div class="card">
                                 <div class="card-body text-center p-4">
                                     <img src="assets/images/companies/img-2.png" alt="" height="45">
-                                    <h5 class="mb-1 mt-4"><a href="apps-ecommerce-seller-details.html" class="link-primary">Micro Design</a></h5>
-                                    <p class="text-muted mb-4">Katia Stapleton</p>
+                                    <h5 class="mb-1 mt-4"><a href="apps-ecommerce-seller-details.html" class="link-primary">Shopo</a></h5>
+                                    <p class="text-muted mb-4">Shopo @ team</p>
                                     <div class="row justify-content-center">
                                         <div class="col-lg-8">
                                             <div id="chart-seller2" data-colors='["--vz-success"]'></div>
@@ -929,11 +932,11 @@
                                     <div class="row mt-4">
                                         <div class="col-lg-6 border-end-dashed border-end">
                                             <h5>784</h5>
-                                            <span class="text-muted">Item Stock</span>
+                                            <span class="text-muted">تعداد اجناس در انبار فروشنده</span>
                                         </div>
                                         <div class="col-lg-6">
-                                            <h5>$97,642</h5>
-                                            <span class="text-muted">Wallet Balance</span>
+                                            <h5>$8,842,415</h5>
+                                            <span class="text-muted">موجودی کیف پول فروشنده</span>
                                         </div>
                                     </div>
                                     <div class="mt-4">
@@ -947,8 +950,8 @@
                             <div class="card">
                                 <div class="card-body text-center p-4">
                                     <img src="assets/images/companies/img-3.png" alt="" height="45">
-                                    <h5 class="mb-1 mt-4"><a href="apps-ecommerce-seller-details.html" class="link-primary">Nesta Technologies</a></h5>
-                                    <p class="text-muted mb-4">Harley Fuller</p>
+                                    <h5 class="mb-1 mt-4"><a href="apps-ecommerce-seller-details.html" class="link-primary">masoud Technologies</a></h5>
+                                    <p class="text-muted mb-4">Masoud</p>
                                     <div class="row justify-content-center">
                                         <div class="col-lg-8">
                                             <div id="chart-seller3" data-colors='["--vz-warning"]'></div>
@@ -957,11 +960,11 @@
                                     <div class="row mt-4">
                                         <div class="col-lg-6 border-end-dashed border-end">
                                             <h5>320</h5>
-                                            <span class="text-muted">Item Stock</span>
+                                            <span class="text-muted">تعداد اجناس در انبار فروشنده</span>
                                         </div>
                                         <div class="col-lg-6">
-                                            <h5>$27,102</h5>
-                                            <span class="text-muted">Wallet Balance</span>
+                                            <h5>$15,415</h5>
+                                            <span class="text-muted">موجودی کیف پول فروشنده</span>
                                         </div>
                                     </div>
                                     <div class="mt-4">
@@ -976,8 +979,8 @@
                                 <div class="card-body text-center p-4">
                                     <div class="ribbon ribbon-info ribbon-shape trending-ribbon"><i class="ri-flashlight-fill text-white align-bottom"></i> <span class="trending-ribbon-text">برگزیده</span></div>
                                     <img src="assets/images/companies/img-4.png" alt="" height="45">
-                                    <h5 class="mb-1 mt-4"><a href="apps-ecommerce-seller-details.html" class="link-primary">iTest Factory</a></h5>
-                                    <p class="text-muted mb-4">Oliver Tyler</p>
+                                    <h5 class="mb-1 mt-4"><a href="apps-ecommerce-seller-details.html" class="link-primary">صنایع چوب شاپو</a></h5>
+                                    <p class="text-muted mb-4">Er kei</p>
                                     <div class="row justify-content-center">
                                         <div class="col-lg-8">
                                             <div id="chart-seller4" data-colors='["--vz-success"]'></div>
@@ -986,11 +989,11 @@
                                     <div class="row mt-4">
                                         <div class="col-lg-6 border-end-dashed border-end">
                                             <h5>159</h5>
-                                            <span class="text-muted">Item Stock</span>
+                                            <span class="text-muted">تعداد اجناس در انبار فروشنده</span>
                                         </div>
                                         <div class="col-lg-6">
-                                            <h5>$14,933</h5>
-                                            <span class="text-muted">Wallet Balance</span>
+                                            <h5>$76,415</h5>
+                                            <span class="text-muted">موجودی کیف پول فروشنده</span>
                                         </div>
                                     </div>
                                     <div class="mt-4">
@@ -1008,20 +1011,10 @@
                     <div class="row g-0 text-center text-sm-start align-items-center mb-3">
                         <div class="col-sm-6">
                             <div>
-                                <p class="mb-sm-0">نمایش 1 تا 4 از 5 مورد</p>
+                                <p class="mb-sm-0">نمایش 1 تا 4 از 4 مورد</p>
                             </div>
                         </div> <!-- end col -->
-                        <div class="col-sm-6">
-                            <ul class="pagination pagination-separated justify-content-center justify-content-sm-end mb-sm-0">
-                                <li class="page-item disabled"> <a href="#" class="page-link"><i class="mdi mdi-chevron-left"></i></a> </li>
-                                <li class="page-item active"> <a href="#" class="page-link">1</a> </li>
-                                <li class="page-item "> <a href="#" class="page-link">2</a> </li>
-                                <li class="page-item"> <a href="#" class="page-link">3</a> </li>
-                                <li class="page-item"> <a href="#" class="page-link">4</a> </li>
-                                <li class="page-item"> <a href="#" class="page-link">5</a> </li>
-                                <li class="page-item"> <a href="#" class="page-link"><i class="mdi mdi-chevron-right"></i></a> </li>
-                            </ul>
-                        </div><!-- end col -->
+                        
                     </div><!-- end row -->
 
                     <!-- Modal -->

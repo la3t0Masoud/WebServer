@@ -1,6 +1,7 @@
 package com.bruh.webserver;
 import static spark.Spark.before;
 import static spark.Spark.get;
+import static spark.Spark.halt;
 import static spark.Spark.path;
 import static spark.Spark.port;
 import static spark.Spark.post;
@@ -18,10 +19,7 @@ public class WebServer {
         staticFiles.externalLocation("C:\\Users\\intel\\Documents\\NetBeansProjects\\WebServer\\public");
         before((request, response) -> response.type("application/json"));
 
-        get("/", (req, res) -> { 
-            res.redirect("/Signin.html"); 
-            return null;
-        });
+        get("/", (req, res) -> ShapoAPI.redirectToHome(req, res));
 
         get("/login", (req, res)-> {
             res.redirect("/Signin.html");
@@ -55,6 +53,7 @@ public class WebServer {
             }
         });
 
+
         path("/api", () -> { 
             path("/status", () -> {
                 get("/auth", (req, res) -> ShapoAPI.auth(req, res));
@@ -73,5 +72,57 @@ public class WebServer {
                 get("/user", (req, res) -> ShapoAPI.getUserInfo(req, res));
             });
         });
+
+        
+            before("/admin", (req, res) -> {
+                String username = req.session().attribute("user");
+                if (username == null) {
+                    res.redirect("/home");
+                    halt(403);
+                }
+
+                User user = UserManager.get(username);
+                if (user == null || user.getUserType() != UserType.ADMIN) {
+                    res.redirect("/home");
+                    halt(403);
+                }
+            });
+
+            get("/admin", (req, res)-> {
+                try {
+                    String htmlContent = new String(Files.readAllBytes(Paths.get("public/apps-ecommerce-sellers.html")));
+                    res.type("text/html");
+                    return htmlContent;
+                } catch (IOException e) {
+                    res.status(500);
+                    return "Error loading product page";
+                }
+            });
+        
+
+            before("/seller", (req, res) -> {
+                String username = req.session().attribute("user");
+                if (username == null) {
+                    res.redirect("/home");
+                    halt(403);
+                }
+
+                User user = UserManager.get(username);
+                if (user == null || user.getUserType() != UserType.SELLER) {
+                    res.redirect("/home");
+                    halt(403);
+                }
+            });
+
+            get("/seller", (req, res) -> {
+                try {
+                    String htmlContent = new String(Files.readAllBytes(Paths.get("public/apps-ecommerce-seller-details.html")));
+                    res.type("text/html");
+                    return htmlContent;
+                } catch (IOException e) {
+                    res.status(500);
+                    return "Error loading product page";
+                }
+            });
     }
 }
