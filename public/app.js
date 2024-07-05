@@ -30,7 +30,7 @@ closeCart.addEventListener('click', () => {
                 newProduct.dataset.id = product.id;
                 newProduct.classList.add('item');
                 newProduct.innerHTML = 
-                `<img src="${'/images/products/' + product.id + '.jpg'}" alt="">
+                `<img src="${'/images/products/' + product.id + '.jpg'}" alt="" onclick="window.location.href='/product/${product.id}'">
                 <h2>${product.name}</h2>
                 <div class="price">$${product.price}</div>
                 <button class="addCart">اضافه کردن به سبد خرید</button>`;
@@ -132,11 +132,12 @@ searchBar.addEventListener('keypress', function(event) {
                         itemDiv.dataset.id = item.id;
                         itemDiv.classList.add('item');
                         itemDiv.innerHTML = `
-                            <img src="${'/images/products/' + item.id + '.jpg'}" alt="${item.name}">
+                            <a href="/product/${item.id}">
+                                <img src="${'/images/products/' + item.id + '.jpg'}" alt="${item.name}">
+                            </a>
                             <div class="title">${item.name}</div>
                             <div class="price">${item.price}</div>
                             <button class="addCart">اضافه کردن به سبد خرید</button>`;
-                        ;
                         resultsContainer.appendChild(itemDiv);
                     });
                 } else {
