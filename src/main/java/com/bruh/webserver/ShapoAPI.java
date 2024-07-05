@@ -169,4 +169,44 @@ public class ShapoAPI {
             return responseJson.toString();
         }
     }
+
+    public static Object buyProducts(Request req, Response res) {
+        JsonObject requestJson = JsonParser.parseString(req.body()).getAsJsonObject();
+        com.google.gson.JsonArray productsArray = requestJson.getAsJsonArray("products");
+        String username = req.session().attribute("user");
+
+        double totalCost = 0.0;
+        for (com.google.gson.JsonElement productElement : productsArray) {
+            JsonObject productJson = productElement.getAsJsonObject();
+            int productId = productJson.get("id").getAsInt();
+            int quantity = productJson.get("quantity").getAsInt();
+            Product product = ProductManager.get(productId);
+            if (product != null) {
+                totalCost += product.getPrice() * quantity;
+            } else {
+                res.status(404);
+                JsonObject responseJson = new JsonObject();
+                responseJson.addProperty("status", "error");
+                responseJson.addProperty("message", "Product with ID " + productId + " not found");
+                return responseJson.toString();
+            }
+        }
+
+        User user = UserManager.get(username);
+        if (user.getBalance() < totalCost) {
+            res.status(400);
+            JsonObject responseJson = new JsonObject();
+            responseJson.addProperty("status", "error");
+            responseJson.addProperty("message", "Insufficient balance");
+            return responseJson.toString();
+        }
+
+        UserManager.changeBalance(username, user.getBalance() - totalCost);
+
+        res.status(200);
+        JsonObject responseJson = new JsonObject();
+        responseJson.addProperty("status", "success");
+        responseJson.addProperty("message", "Purchase successful");
+        return responseJson.toString();
+    }
 }

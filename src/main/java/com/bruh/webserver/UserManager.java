@@ -104,7 +104,7 @@ public class UserManager {
     }
 
     public static void changeBalance(String username, double balance) {
-        var sql = "UPDATE users SET username = ? WHERE username = ?";
+        var sql = "UPDATE users SET balance = ? WHERE username = ?";
         try (var conn = Data.connect();
              var pstmt = conn.prepareStatement(sql)) {
             pstmt.setDouble(1, balance);
