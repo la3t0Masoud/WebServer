@@ -15,10 +15,10 @@ body{
     width: 500px;
     font-size: 15px;
     font-family: Noto Sans Arabic;
-    color: #726cca;
+    color: #ffffff;
 }
 .description1{
-    color: #867616;
+    color: #ff0000;
     font-weight: bold;
 }
 button1{
@@ -155,7 +155,7 @@ header1 a1{
     font-weight: 300;
 }
 .title1{
-    color:#b39c1e;
+    color:#244638;
     font-weight: bold;
 }
 /* arrows */
