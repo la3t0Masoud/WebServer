@@ -70,6 +70,7 @@ public class WebServer {
             path("/fetch", () -> {
                 get("/products", (req, res) -> ShapoAPI.getProducts(req, res));
                 get("/product/:id", (req, res) -> ShapoAPI.getProductById(req, res));
+                get("/user", (req, res) -> ShapoAPI.getUserInfo(req, res));
             });
         });
     }

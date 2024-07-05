@@ -7,6 +7,24 @@ let seeMoreButtons = document.querySelectorAll('.seeMore');
 let backButton = document.getElementById('back');
 
 
+document.addEventListener("DOMContentLoaded", function() {
+    fetch('/api/status/auth')
+        .then(response => response.json())
+        .then(data => {
+            if (data.auth === "true") {
+                fetch('/api/fetch/user')
+                    .then(response => response.json())
+                    .then(userData => {
+                        document.querySelector('.dropdown').style.display = 'block';
+                        document.querySelector('.dropbtn').innerHTML = `<img class="profile-png" src="images/profile.png"> ${userData.username}`;
+                        document.querySelector('.amount-drop span').innerText = `$${userData.balance}`;
+                    });
+            } else {
+                document.getElementById('Signin-Signup').style.display = 'block';
+            }
+        });
+});
+
 nextButton.onclick = function(){
     showSlider('next');
 }
