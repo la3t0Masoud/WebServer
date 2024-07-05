@@ -32,7 +32,7 @@ public class MailSender {
     public static void addCode(User user) {
         String code = user.getUsername() + generateCode(6);
         confirmation.put(code, user);
-        send(user.getEmail(), "Verify you Shapo account", "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>.button { display: inline-block; padding: 10px 20px; font-size: 16px; color: white; background-color: #007BFF; text-decoration: none; border-radius: 5px; }</style></head><body><h1>Welcome to Our Service</h1><p>Thank you for joining us. Click the button below to get started:</p><a href=\"http://localhost:8080/verify/" + code + "\" class=\"button\">Get Started</a><p>If you have any questions, feel free to <a href=\"mailto:ergrammer@yahoo.com\">contact us</a>.</p></body></html>\r\n" + //
+        send(user.getEmail(), "Verify you Shapo account", "<!DOCTYPE html><html><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><style>.button { display: inline-block; padding: 10px 20px; font-size: 16px; color: white; background-color: #007BFF; text-decoration: none; border-radius: 5px; }</style></head><body><h1>Welcome to Our Service</h1><p>Thank you for joining us. Click the button below to get started:</p><a href=\"http://localhost/verify/" + code + "\" class=\"button\">Get Started</a><p>If you have any questions, feel free to <a href=\"mailto:ergrammer@yahoo.com\">contact us</a>.</p></body></html>\r\n" + //
                         "");
     }
 
