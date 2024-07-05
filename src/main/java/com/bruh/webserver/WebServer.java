@@ -26,6 +26,16 @@ public class WebServer {
             return null;
         });
 
+        get("/checkout", (req, res) -> {
+            String username = req.session().attribute("user");
+            if (username == null) {
+                res.redirect("/login");
+            } else {
+                res.redirect("/checkout.html");
+            }
+            return null;
+        });
+
         
         post("/login", (req, res) -> ShapoAPI.loginPost(req, res));
         post("/logout", (req, res) -> {
@@ -52,6 +62,16 @@ public class WebServer {
                 return "Error loading product page";
             }
         });
+        before("/buy", (req, res) -> {
+            String username = req.session().attribute("user");
+            if (username == null) {
+                res.status(401);
+                res.body("{\"status\":\"error\",\"message\":\"User not logged in\"}");
+                halt(401);
+            }
+        });
+
+        post("/buy", (req, res) -> ShapoAPI.buyProducts(req, res));
 
 
         path("/api", () -> { 
@@ -74,55 +94,55 @@ public class WebServer {
         });
 
         
-            before("/admin", (req, res) -> {
-                String username = req.session().attribute("user");
-                if (username == null) {
-                    res.redirect("/home");
-                    halt(403);
-                }
+        before("/admin", (req, res) -> {
+            String username = req.session().attribute("user");
+            if (username == null) {
+                res.redirect("/home");
+                halt(403);
+            }
 
-                User user = UserManager.get(username);
-                if (user == null || user.getUserType() != UserType.ADMIN) {
-                    res.redirect("/home");
-                    halt(403);
-                }
-            });
+            User user = UserManager.get(username);
+            if (user == null || user.getUserType() != UserType.ADMIN) {
+                res.redirect("/home");
+                halt(403);
+            }
+        });
 
-            get("/admin", (req, res)-> {
-                try {
-                    String htmlContent = new String(Files.readAllBytes(Paths.get("public/apps-ecommerce-sellers.html")));
-                    res.type("text/html");
-                    return htmlContent;
-                } catch (IOException e) {
-                    res.status(500);
-                    return "Error loading product page";
-                }
-            });
-        
+        get("/admin", (req, res)-> {
+            try {
+                String htmlContent = new String(Files.readAllBytes(Paths.get("public/apps-ecommerce-sellers.html")));
+                res.type("text/html");
+                return htmlContent;
+            } catch (IOException e) {
+                res.status(500);
+                return "Error loading product page";
+            }
+        });
+    
 
-            before("/seller", (req, res) -> {
-                String username = req.session().attribute("user");
-                if (username == null) {
-                    res.redirect("/home");
-                    halt(403);
-                }
+        before("/seller", (req, res) -> {
+            String username = req.session().attribute("user");
+            if (username == null) {
+                res.redirect("/home");
+                halt(403);
+            }
 
-                User user = UserManager.get(username);
-                if (user == null || user.getUserType() != UserType.SELLER) {
-                    res.redirect("/home");
-                    halt(403);
-                }
-            });
+            User user = UserManager.get(username);
+            if (user == null || user.getUserType() != UserType.SELLER) {
+                res.redirect("/home");
+                halt(403);
+            }
+        });
 
-            get("/seller", (req, res) -> {
-                try {
-                    String htmlContent = new String(Files.readAllBytes(Paths.get("public/apps-ecommerce-seller-details.html")));
-                    res.type("text/html");
-                    return htmlContent;
-                } catch (IOException e) {
-                    res.status(500);
-                    return "Error loading product page";
-                }
-            });
+        get("/seller", (req, res) -> {
+            try {
+                String htmlContent = new String(Files.readAllBytes(Paths.get("public/apps-ecommerce-seller-details.html")));
+                res.type("text/html");
+                return htmlContent;
+            } catch (IOException e) {
+                res.status(500);
+                return "Error loading product page";
+            }
+        });
     }
 }

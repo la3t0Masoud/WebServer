@@ -178,7 +178,7 @@ public class ShapoAPI {
         double totalCost = 0.0;
         for (com.google.gson.JsonElement productElement : productsArray) {
             JsonObject productJson = productElement.getAsJsonObject();
-            int productId = productJson.get("id").getAsInt();
+            int productId = productJson.get("product_id").getAsInt();
             int quantity = productJson.get("quantity").getAsInt();
             Product product = ProductManager.get(productId);
             if (product != null) {
@@ -201,7 +201,24 @@ public class ShapoAPI {
             return responseJson.toString();
         }
 
+        // Deduct the total cost from the buyer's balance
         UserManager.changeBalance(username, user.getBalance() - totalCost);
+
+        // Increase the balance of each seller
+        for (com.google.gson.JsonElement productElement : productsArray) {
+            JsonObject productJson = productElement.getAsJsonObject();
+            int productId = productJson.get("product_id").getAsInt();
+            int quantity = productJson.get("quantity").getAsInt();
+            Product product = ProductManager.get(productId);
+            if (product != null) {
+                String sellerUsername = product.getSeller();
+                User seller = UserManager.get(sellerUsername);
+                if (seller != null) {
+                    double amountToAdd = product.getPrice() * quantity;
+                    UserManager.changeBalance(sellerUsername, seller.getBalance() + amountToAdd);
+                }
+            }
+        }
 
         res.status(200);
         JsonObject responseJson = new JsonObject();
