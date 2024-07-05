@@ -104,6 +104,28 @@ public class ShapoAPI {
         return responseJson;
     }
 
+    public static Object getUserInfo(Request req, Response res) {
+        JsonObject responseJson = new JsonObject();
+        if (req.session().attribute("user") == null) {
+            responseJson.addProperty("status", "error");
+            responseJson.addProperty("message", "User not logged in");
+        } else {
+            String username = (String) req.session().attribute("user");
+            User user = UserManager.get(username);
+            if (user != null) {
+                responseJson.addProperty("status", "success");
+                responseJson.addProperty("username", user.getUsername());
+                responseJson.addProperty("email", user.getEmail());
+                responseJson.addProperty("userType", user.getUserType().toString());
+                responseJson.addProperty("balance", user.getBalance());
+            } else {
+                responseJson.addProperty("status", "error");
+                responseJson.addProperty("message", "User not found");
+            }
+        }
+        return responseJson.toString();
+    }
+
     public static Object uploadImagePost(Request req, Response res) {
         req.attribute("org.eclipse.jetty.multipartConfig", new MultipartConfigElement("/temp"));
         JsonObject requestJson = null;

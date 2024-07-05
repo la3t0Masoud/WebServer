@@ -23,7 +23,7 @@ public class WebServer {
             return null;
         });
 
-        get("/login", (req, res)-> { 
+        get("/login", (req, res)-> {
             res.redirect("/Signin.html");
             return null;
         });
@@ -54,7 +54,7 @@ public class WebServer {
                 return "Error loading product page";
             }
         });
-        
+
         path("/api", () -> { 
             path("/status", () -> {
                 get("/auth", (req, res) -> ShapoAPI.auth(req, res));
