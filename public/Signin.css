@@ -22,7 +22,7 @@ body {
 	justify-content: center;
 	align-items: center;
 	flex-direction: column;
-	font-family: Noto Sans Arabic;
+	font-family: Poppins;
 	height: 150%;
 	margin: 0;
 	padding: 0;
@@ -65,7 +65,7 @@ a:hover{
 }
 
 button {
-	font-family: Noto Sans Arabic;
+	font-family: Poppins;
 	border-radius: 20px;
 	border: 1px solid #FF4B2B;
 	background-color: #FF4B2B;
