@@ -6,6 +6,10 @@ import static spark.Spark.port;
 import static spark.Spark.post;
 import static spark.Spark.staticFiles;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
 public class WebServer {
 
     public static void main(String[] args) {
@@ -40,6 +44,17 @@ public class WebServer {
 
         get("/verify/:code", (req, res) -> ShapoAPI.verify(req, res));
 
+        get("/product/:id", (req, res) -> {
+            try {
+                String htmlContent = new String(Files.readAllBytes(Paths.get("public/product.html")));
+                res.type("text/html");
+                return htmlContent;
+            } catch (IOException e) {
+                res.status(500);
+                return "Error loading product page";
+            }
+        });
+        
         path("/api", () -> { 
             path("/status", () -> {
                 get("/auth", (req, res) -> ShapoAPI.auth(req, res));

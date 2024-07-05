@@ -1,4 +1,7 @@
 let listProductHTML = document.querySelector('.listProduct');
+let carouselList = document.querySelector('.carousel > .list');
+
+
 let listCartHTML = document.querySelector('.listCart');
 let iconCart = document.querySelector('.icon-cart');
 let iconCartSpan = document.querySelector('.icon-cart span10');
@@ -42,6 +45,13 @@ closeCart.addEventListener('click', () => {
             addToCart(id_product);
         }
     })
+carouselList.addEventListener('click', (event) => {
+    let positionClick = event.target;
+    if(positionClick.classList.contains('addCart')){
+        let id_product = positionClick.closest('.item').dataset.id;
+        addToCart(id_product);
+    }
+})
 const addToCart = (product_id) => {
     let positionThisProductInCart = cart.findIndex((value) => value.product_id == product_id);
     if(cart.length <= 0){
@@ -104,6 +114,11 @@ searchBar.addEventListener('keypress', function(event) {
             .then(data => {
                 // Hide the carousel
                 carousel.style.display = 'none';
+                // Hide the third-div element
+                let thirdDiv = document.querySelector('.third-div');
+                if (thirdDiv) {
+                    thirdDiv.style.display = 'none';
+                }
 
                 // Clear previous results
                 let resultsContainer = listProductHTML;
