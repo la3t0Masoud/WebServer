@@ -1,0 +1,38 @@
+Jul 06, 2024 9:54:56 AM com.bruh.webserver.WebServer lambda$5
+INFO: Processing login
+Jul 06, 2024 9:54:57 AM com.bruh.webserver.WebServer lambda$1
+INFO: Redirecting to home
+Jul 06, 2024 10:03:57 AM com.bruh.webserver.WebServer lambda$24
+WARNING: User not logged in, redirecting to home - IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:03:57 AM com.bruh.webserver.WebServer lambda$8
+INFO: Redirecting to 2ndmain.html - User: anonymous, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:03:58 AM com.bruh.webserver.WebServer lambda$21
+INFO: Fetching products - User: anonymous, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:03:58 AM com.bruh.webserver.WebServer lambda$16
+INFO: Checking auth status - User: anonymous, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:04:01 AM com.bruh.webserver.WebServer lambda$2
+INFO: Redirecting to Signin.html - User: anonymous, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:04:07 AM com.bruh.webserver.WebServer lambda$5
+INFO: Processing login - User: anonymous, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:04:07 AM com.bruh.webserver.WebServer lambda$1
+INFO: Redirecting to home - User: admin, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:04:07 AM com.bruh.webserver.WebServer lambda$25
+INFO: Loading admin page - User: admin, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:05:00 AM com.bruh.webserver.WebServer lambda$8
+INFO: Redirecting to 2ndmain.html - User: admin, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:05:00 AM com.bruh.webserver.WebServer lambda$21
+INFO: Fetching products - User: admin, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:05:00 AM com.bruh.webserver.WebServer lambda$16
+INFO: Checking auth status - User: admin, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:05:00 AM com.bruh.webserver.WebServer lambda$23
+INFO: Fetching user info - User: admin, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:05:13 AM com.bruh.webserver.WebServer lambda$3
+INFO: Loading checkout page - User: admin, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:05:13 AM com.bruh.webserver.WebServer lambda$22
+INFO: Fetching product by ID - User: admin, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:05:13 AM com.bruh.webserver.WebServer lambda$22
+INFO: Fetching product by ID - User: admin, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:05:13 AM com.bruh.webserver.WebServer lambda$22
+INFO: Fetching product by ID - User: admin, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:05:16 AM com.bruh.webserver.WebServer lambda$13
+INFO: Processing buy - User: admin, IP: [0:0:0:0:0:0:0:1]
