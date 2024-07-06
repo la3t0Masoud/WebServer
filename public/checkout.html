@@ -89,6 +89,7 @@
                             alert('Purchase successful!');
                             localStorage.removeItem('cart');
                             updateCart();
+                            window.location.href = '/success';
                         },
                         error: function(response) {
                             alert('Purchase failed: ' + response.responseJSON.message);

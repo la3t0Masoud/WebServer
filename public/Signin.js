@@ -41,7 +41,7 @@ const signin = async () => {
 
     const myJson = await response.json();
     if (myJson.status === 'success') {
-      window.location.assign('/home');
+      window.location.assign('/');
     }
     else {
       alert(myJson.message);

@@ -31,9 +31,27 @@ public class WebServer {
             if (username == null) {
                 res.redirect("/login");
             } else {
-                res.redirect("/checkout.html");
+                try {
+                    String htmlContent = new String(Files.readAllBytes(Paths.get("public/checkout.html")));
+                    res.type("text/html");
+                    return htmlContent;
+                } catch (IOException e) {
+                    res.status(500);
+                    return "Error loading checkout page";
+                }
             }
             return null;
+        });
+
+        get("/success", (req, res) -> {
+            try {
+                String htmlContent = new String(Files.readAllBytes(Paths.get("public/endbanner.html")));
+                res.type("text/html");
+                return htmlContent;
+            } catch (IOException e) {
+                res.status(500);
+                return "Error loading success page";
+            }
         });
 
         
