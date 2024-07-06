@@ -36,3 +36,77 @@ Jul 06, 2024 10:05:13 AM com.bruh.webserver.WebServer lambda$22
 INFO: Fetching product by ID - User: admin, IP: [0:0:0:0:0:0:0:1]
 Jul 06, 2024 10:05:16 AM com.bruh.webserver.WebServer lambda$13
 INFO: Processing buy - User: admin, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:21:46 AM com.bruh.webserver.WebServer lambda$21
+INFO: Fetching products - User: anonymous, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:21:47 AM com.bruh.webserver.WebServer lambda$16
+INFO: Checking auth status - User: anonymous, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:21:49 AM com.bruh.webserver.WebServer lambda$2
+INFO: Redirecting to Signin.html - User: anonymous, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:21:58 AM com.bruh.webserver.WebServer lambda$5
+INFO: Processing login - User: anonymous, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:22:04 AM com.bruh.webserver.WebServer lambda$5
+INFO: Processing login - User: anonymous, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:22:04 AM com.bruh.webserver.WebServer lambda$1
+INFO: Redirecting to home - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:22:04 AM com.bruh.webserver.WebServer lambda$8
+INFO: Redirecting to 2ndmain.html - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:22:04 AM com.bruh.webserver.WebServer lambda$21
+INFO: Fetching products - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:22:05 AM com.bruh.webserver.WebServer lambda$16
+INFO: Checking auth status - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:22:05 AM com.bruh.webserver.WebServer lambda$23
+INFO: Fetching user info - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:23:29 AM com.bruh.webserver.WebServer lambda$3
+INFO: Loading checkout page - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:23:29 AM com.bruh.webserver.WebServer lambda$22
+INFO: Fetching product by ID - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:23:36 AM com.bruh.webserver.WebServer lambda$13
+INFO: Processing buy - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:23:38 AM com.bruh.webserver.WebServer lambda$22
+INFO: Fetching product by ID - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:23:38 AM com.bruh.webserver.WebServer lambda$4
+INFO: Loading success page - User: anonymous, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:05 AM com.bruh.webserver.WebServer lambda$13
+INFO: Processing buy - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:07 AM com.bruh.webserver.WebServer lambda$22
+INFO: Fetching product by ID - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:07 AM com.bruh.webserver.WebServer lambda$4
+INFO: Loading success page - User: anonymous, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:16 AM com.bruh.webserver.WebServer lambda$8
+INFO: Redirecting to 2ndmain.html - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:17 AM com.bruh.webserver.WebServer lambda$21
+INFO: Fetching products - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:17 AM com.bruh.webserver.WebServer lambda$16
+INFO: Checking auth status - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:17 AM com.bruh.webserver.WebServer lambda$23
+INFO: Fetching user info - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:40 AM com.bruh.webserver.WebServer lambda$3
+INFO: Loading checkout page - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:41 AM com.bruh.webserver.WebServer lambda$22
+INFO: Fetching product by ID - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:44 AM com.bruh.webserver.WebServer lambda$13
+INFO: Processing buy - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:49 AM com.bruh.webserver.WebServer lambda$22
+INFO: Fetching product by ID - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:49 AM com.bruh.webserver.WebServer lambda$4
+INFO: Loading success page - User: anonymous, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:53 AM com.bruh.webserver.WebServer lambda$8
+INFO: Redirecting to 2ndmain.html - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:53 AM com.bruh.webserver.WebServer lambda$21
+INFO: Fetching products - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:53 AM com.bruh.webserver.WebServer lambda$16
+INFO: Checking auth status - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:25:53 AM com.bruh.webserver.WebServer lambda$23
+INFO: Fetching user info - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:26:12 AM com.bruh.webserver.WebServer lambda$21
+INFO: Fetching products - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:26:12 AM com.bruh.webserver.WebServer lambda$16
+INFO: Checking auth status - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:26:12 AM com.bruh.webserver.WebServer lambda$23
+INFO: Fetching user info - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:26:19 AM com.bruh.webserver.WebServer lambda$3
+INFO: Loading checkout page - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:26:20 AM com.bruh.webserver.WebServer lambda$22
+INFO: Fetching product by ID - User: rich, IP: [0:0:0:0:0:0:0:1]
+Jul 06, 2024 10:26:22 AM com.bruh.webserver.WebServer lambda$13
+INFO: Processing buy - User: rich, IP: [0:0:0:0:0:0:0:1]
