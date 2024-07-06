@@ -1,11 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 body{
     background: #ddd;
     min-height: 100vh;
     vertical-align: middle;
     display: flex;
-    font-family: sans-serif;
     font-size: 0.8rem;
     font-weight: bold;
+    font-family: Poppins;
 }
 .title{
     margin-bottom: 5vh;
@@ -24,7 +25,7 @@ body{
     }
 }
 .cart{
-    background-color: #fff;
+    background-color: #f3f1e2;
     padding: 4vh 5vh;
     border-bottom-left-radius: 1rem;
     border-top-left-radius: 1rem;
@@ -37,14 +38,16 @@ body{
     }
 }
 .summary{
-    background-color: #ddd;
+    background-color: #ebe7c3;
     border-top-right-radius: 1rem;
     border-bottom-right-radius: 1rem;
+    font-family: Poppins;
     padding: 4vh;
     color: rgb(65, 65, 65);
 }
 @media(max-width:767px){
     .summary{
+        font-family: Poppins;
     border-top-right-radius: unset;
     border-bottom-left-radius: 1rem;
     }
