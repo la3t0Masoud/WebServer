@@ -50,6 +50,6 @@ public class Product {
     }
     
     public Path getImagePath(String format) {
-        return Paths.get("C:\\Users\\intel\\Documents\\NetBeansProjects\\WebServer\\public\\images\\products\\" + getId() + format);
+        return Paths.get("D:\\vs code\\WebServer\\public\\images\\products" + getId() + format);
     }
 }

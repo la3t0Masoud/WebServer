@@ -31,7 +31,7 @@ public class WebServer {
     public static void main(String[] args) {
 
         port(80);
-        staticFiles.externalLocation("C:\\Users\\intel\\Documents\\NetBeansProjects\\WebServer\\public");
+        staticFiles.externalLocation("D:\\vs code\\WebServer\\public");
         before((request, response) -> response.type("application/json"));
 
         get("/", (req, res) -> {
